@@ -17,12 +17,6 @@ anchors_preset = 0
 offset_right = 1152.0
 offset_bottom = 648.0
 
-[node name="CircleButton" parent="." unique_id=1801292799 instance=ExtResource("2_qfsru")]
-offset_left = 44.0
-offset_top = 77.0
-offset_right = 144.0
-offset_bottom = 177.0
-
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1900000001]
 
 [node name="AddJsonButton" type="Button" parent="HudLayer" unique_id=1900000002]
@@ -111,7 +105,6 @@ text = "코딩: 김해든, 김해찬
 디자인: 김해든, 김해찬
 AI Assisted"
 
-[connection signal="pressed" from="CircleButton" to="." method="_tempoary_function"]
 [connection signal="pressed" from="HudLayer/AddJsonButton" to="." method="_on_add_json_button_pressed"]
 [connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/AppendButton" to="." method="_on_json_append_pressed"]
 [connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/ReplaceButton" to="." method="_on_json_replace_pressed"]

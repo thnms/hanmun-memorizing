@@ -3,8 +3,15 @@ extends Control
 
 signal pressed
 
+enum IconType {
+	NONE,
+	WRITING,
+	READING
+}
+
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
 @onready var area_2d: Area2D = $Area2D
+@onready var label: Label = $Label
 
 @export var radius: float = 50:
 	set(new_r):
@@ -14,12 +21,21 @@ signal pressed
 	set(new_c):
 		button_color = new_c
 		queue_redraw()
+@export var label_text: String = "":
+	set(new_t):
+		label_text = new_t
+		_update_label()
+@export var icon_type: IconType = IconType.NONE:
+	set(new_i):
+		icon_type = new_i
+		queue_redraw()
 @export var click_with: MouseButton = MouseButton.MOUSE_BUTTON_LEFT
 
 var _mouse_in: bool = false
 var _focus_in: bool = false
 
 func _ready() -> void:
+	_update_label()
 	queue_redraw()
 
 
@@ -31,11 +47,58 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var is_hovered = _mouse_in or _focus_in
 	var pos = Vector2(radius, radius)
+	var top_offset = Vector2(0, -(radius * 0.1)) if not is_hovered else Vector2.ZERO
 
 	draw_circle(pos, radius, button_color.darkened(0.2))
 	if not is_hovered:
-		var top_offset = Vector2(0, -(radius * 0.1)) if not is_hovered else Vector2.ZERO
-		draw_circle(pos+top_offset, radius, button_color)
+		draw_circle(pos + top_offset, radius, button_color)
+
+	_draw_icon(pos + top_offset)
+
+
+func _draw_icon(center: Vector2) -> void:
+	if icon_type == IconType.NONE:
+		return
+
+	var icon_center := center + Vector2(0, -radius * 0.22)
+	var s := radius * 0.28
+	var color := Color.WHITE
+
+	if icon_type == IconType.WRITING:
+		# 연필 아이콘 (대각선 몸통 + 촉)
+		var tip := icon_center + Vector2(-s * 0.85, s * 0.85)
+		var tail := icon_center + Vector2(s * 0.85, -s * 0.85)
+		draw_line(tip + Vector2(s * 0.35, -s * 0.35), tail, color, max(3.0, radius * 0.09), true)
+		draw_polygon(
+			PackedVector2Array([
+				tip,
+				tip + Vector2(s * 0.5, -s * 0.15),
+				tip + Vector2(s * 0.15, -s * 0.5)
+			]),
+			PackedColorArray([color, color, color])
+		)
+	elif icon_type == IconType.READING:
+		# 책 아이콘 (좌우 펼쳐진 페이지)
+		var left_page := PackedVector2Array([
+			icon_center + Vector2(0, -s * 0.55),
+			icon_center + Vector2(-s * 1.05, -s * 0.75),
+			icon_center + Vector2(-s * 1.05, s * 0.65),
+			icon_center + Vector2(0, s * 0.85)
+		])
+		var right_page := PackedVector2Array([
+			icon_center + Vector2(0, -s * 0.55),
+			icon_center + Vector2(s * 1.05, -s * 0.75),
+			icon_center + Vector2(s * 1.05, s * 0.65),
+			icon_center + Vector2(0, s * 0.85)
+		])
+		var w: float = max(2.0, radius * 0.05)
+		draw_polyline(left_page + PackedVector2Array([left_page[0]]), color, w, true)
+		draw_polyline(right_page + PackedVector2Array([right_page[0]]), color, w, true)
+
+
+func _update_label() -> void:
+	if label:
+		label.text = label_text
 
 
 func _radius_update() -> void:

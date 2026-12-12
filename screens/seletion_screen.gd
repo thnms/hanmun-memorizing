@@ -33,20 +33,18 @@ func spawn_buttons():
 	for i in range(10):
 		var new_button = CIRCLE_BUTTON.instantiate()
 		buttons.add_child(new_button)
-		new_button.pressed.connect(_tempoary_function)
+		if i % 2 == 0:
+			new_button.icon_type = new_button.IconType.WRITING
+			new_button.label_text = "쓰기"
+			new_button.button_color = Color("#009632")
+			new_button.pressed.connect(_start_writing_quiz)
+		else:
+			new_button.icon_type = new_button.IconType.READING
+			new_button.label_text = "읽기"
+			new_button.button_color = Color("#1e88e5")
+			new_button.pressed.connect(_start_reading_quiz)
 
-		new_button.anchor_left = 1
-		new_button.anchor_right = 1
-		new_button.anchor_top = 0.0
-		new_button.anchor_bottom = 0.0
-
-		new_button.global_position.x = (size.x / 2) - 50
-		new_button.global_position.y = i * spacing
-
-		new_button.offset_left = new_button.radius
-		new_button.offset_right = new_button.radius
-		new_button.offset_top = i * spacing
-		new_button.offset_bottom = (i * spacing) + (new_button.radius)
+		new_button.position = Vector2((size.x / 2.0) - new_button.radius, 80.0 + i * spacing)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -80,6 +78,18 @@ func update_buttons() -> void:
 
 func pull_cam_start() -> void:
 	camera_2d.position.y = 0
+
+
+func _start_writing_quiz() -> void:
+	var qs = QUIZ_SCREEN.instantiate()
+	qs.generate_quiz(hanja_list, [qs.QuizType.WRITING])
+	get_tree().change_scene_to_node(qs)
+
+
+func _start_reading_quiz() -> void:
+	var qs = QUIZ_SCREEN.instantiate()
+	qs.generate_quiz(hanja_list, [qs.QuizType.READING])
+	get_tree().change_scene_to_node(qs)
 
 
 ## 임시
