@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://c1spiqa1vksoa"]
+
+[ext_resource type="Script" uid="uid://p40140qjnxfi" path="res://misc/complete_popup.gd" id="1_flqss"]
+[ext_resource type="FontFile" uid="uid://7o6mw7rywajc" path="res://fonts/notoserif.ttf" id="2_flqss"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6arwm"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+
+[node name="CompletePopup" type="Control" unique_id=321038092]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 332.0
+offset_bottom = 225.0
+script = ExtResource("1_flqss")
+
+[node name="CompleteBackground" type="Panel" parent="." unique_id=1002684306]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6arwm")
+
+[node name="Title" type="RichTextLabel" parent="CompleteBackground" unique_id=854646727]
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 12.0
+offset_right = -20.0
+offset_bottom = 96.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("2_flqss")
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "[img=32x32]res://icons/good.png[/img]  정답일까 아닐까"
+scroll_active = false
+
+[node name="NextButton" type="Button" parent="CompleteBackground" unique_id=196705255]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 18.0
+offset_top = -9.5
+offset_right = -16.0
+offset_bottom = 79.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "다음"
+
+[connection signal="pressed" from="CompleteBackground/NextButton" to="." method="_on_next_button_pressed"]

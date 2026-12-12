@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://dcco4oojvbp64"]
+
+[ext_resource type="Script" uid="uid://biosmb1aloa8v" path="res://screens/seletion_screen.gd" id="1_qfsru"]
+[ext_resource type="PackedScene" uid="uid://dwr2yrhu3eds1" path="res://buttons/circle_button.tscn" id="2_qfsru"]
+
+[node name="SeletionScreen" type="Node2D" unique_id=1482850048]
+script = ExtResource("1_qfsru")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1063742269]
+anchor_mode = 0
+limit_enabled = false
+position_smoothing_enabled = true
+
+[node name="Buttons" type="Control" parent="." unique_id=706000057]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="CircleButton" parent="." unique_id=1801292799 instance=ExtResource("2_qfsru")]
+offset_left = 44.0
+offset_top = 77.0
+offset_right = 144.0
+offset_bottom = 177.0
+
+[node name="HudLayer" type="CanvasLayer" parent="." unique_id=1900000001]
+
+[node name="AddJsonButton" type="Button" parent="HudLayer" unique_id=1900000002]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -152.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 48.0
+grow_horizontal = 0
+text = "JSON 한자 추가"
+
+[node name="JsonModal" type="PanelContainer" parent="HudLayer" unique_id=1900000003]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 60.0
+offset_right = -16.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="HudLayer/JsonModal" unique_id=1900000004]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="HudLayer/JsonModal/Margin" unique_id=1900000005]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000006]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "JSON으로 한자 추가"
+
+[node name="JsonInput" type="TextEdit" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000007]
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "[{\"hanja\": \"一\", \"meanings\": [\"한 일\"]}]"
+wrap_mode = 1
+
+[node name="StatusLabel" type="Label" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000008]
+custom_maximum_size = Vector2(300, 50)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ButtonRow" type="HBoxContainer" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000009]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AppendButton" type="Button" parent="HudLayer/JsonModal/Margin/VBox/ButtonRow" unique_id=1900000010]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "추가"
+
+[node name="ReplaceButton" type="Button" parent="HudLayer/JsonModal/Margin/VBox/ButtonRow" unique_id=1900000011]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "덮어쓰기"
+
+[node name="CloseButton" type="Button" parent="HudLayer/JsonModal/Margin/VBox/ButtonRow" unique_id=1900000012]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "닫기"
+
+[node name="Label" type="Label" parent="." unique_id=1137979469]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 88.0
+offset_top = 1571.0
+offset_right = 250.0
+offset_bottom = 1646.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.66656864, 0.6665687, 0.66656864, 1)
+text = "코딩: 김해든, 김해찬
+디자인: 김해든, 김해찬
+AI Assisted"
+
+[connection signal="pressed" from="CircleButton" to="." method="_tempoary_function"]
+[connection signal="pressed" from="HudLayer/AddJsonButton" to="." method="_on_add_json_button_pressed"]
+[connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/AppendButton" to="." method="_on_json_append_pressed"]
+[connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/ReplaceButton" to="." method="_on_json_replace_pressed"]
+[connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/CloseButton" to="." method="_on_json_close_pressed"]

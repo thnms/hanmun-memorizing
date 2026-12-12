@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dwv802te2x4sn"]
+
+[ext_resource type="Script" uid="uid://ckuh5k7aboug1" path="res://screens/quiz_complete_screen.gd" id="1_6chiw"]
+[ext_resource type="Texture2D" uid="uid://suavgkkkve6s" path="res://icons/Sprite-0001.png" id="2_3xuwe"]
+[ext_resource type="Texture2D" uid="uid://dq6ewnvkcplpj" path="res://buttons/complete_button.png" id="4_qpsb5"]
+[ext_resource type="Texture2D" uid="uid://5kfx048208n2" path="res://buttons/complete_button_pressed.png" id="5_auvy7"]
+
+[node name="QuizCompleteScreen" type="Node2D" unique_id=1808421414]
+script = ExtResource("1_6chiw")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1792746038]
+follow_viewport_enabled = true
+
+[node name="CompleteIcon" type="TextureRect" parent="CanvasLayer" unique_id=1826376096]
+texture_filter = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -308.0
+offset_right = 121.0
+offset_bottom = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_3xuwe")
+
+[node name="ReturnButton" type="TextureButton" parent="CanvasLayer" unique_id=1813496171]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = 123.0
+offset_right = -32.0
+offset_bottom = 163.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("4_qpsb5")
+texture_pressed = ExtResource("5_auvy7")
+texture_hover = ExtResource("5_auvy7")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1577753838]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.5
+offset_top = -11.5
+offset_right = 39.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 54
+text = "Complete!"
+
+[connection signal="pressed" from="CanvasLayer/ReturnButton" to="." method="_on_return_button_pressed"]

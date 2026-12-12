@@ -1,0 +1,123 @@
+extends Node2D
+
+const QUIZ_SCREEN = preload("uid://bik2nf02x570k")
+const CIRCLE_BUTTON = preload("uid://dwr2yrhu3eds1")
+
+@onready var buttons: Control = $Buttons
+@onready var camera_2d: Camera2D = $Camera2D
+@onready var json_modal: PanelContainer = $HudLayer/JsonModal
+@onready var json_input: TextEdit = $HudLayer/JsonModal/Margin/VBox/JsonInput
+@onready var status_label: Label = $HudLayer/JsonModal/Margin/VBox/StatusLabel
+
+var spacing: float = 120.0      # 버튼 사이의 세로 간격
+var hanja_list: Array[Hanja] = []
+
+var _scrolling: float = -3000
+
+func _ready() -> void:
+	hanja_list = Hanja.load_list()
+	update_buttons()
+	get_window().size_changed.connect(update_buttons)
+
+func _process(delta: float) -> void:
+	if _scrolling == -3000:
+		return
+	elif _scrolling <= 0:
+		pull_cam_start()
+		_scrolling = -3000
+	_scrolling -= delta
+
+
+func spawn_buttons():
+	var size = get_viewport_rect().size
+	for i in range(10):
+		var new_button = CIRCLE_BUTTON.instantiate()
+		buttons.add_child(new_button)
+		new_button.pressed.connect(_tempoary_function)
+
+		new_button.anchor_left = 1
+		new_button.anchor_right = 1
+		new_button.anchor_top = 0.0
+		new_button.anchor_bottom = 0.0
+
+		new_button.global_position.x = (size.x / 2) - 50
+		new_button.global_position.y = i * spacing
+
+		new_button.offset_left = new_button.radius
+		new_button.offset_right = new_button.radius
+		new_button.offset_top = i * spacing
+		new_button.offset_bottom = (i * spacing) + (new_button.radius)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MouseButton.MOUSE_BUTTON_WHEEL_UP:
+			camera_2d.position.y -= 20
+			if camera_2d.position.y < 0:
+				_scrolling = 0.1
+			else:
+				_scrolling = -3000
+		elif event.button_index == MouseButton.MOUSE_BUTTON_WHEEL_DOWN:
+			camera_2d.position.y += 20
+			_scrolling = -3000
+	elif event is InputEventScreenDrag:
+		if event.relative.y > 0:
+			camera_2d.position.y -= 20
+			if camera_2d.position.y < 0:
+				_scrolling = 0.1
+			else:
+				_scrolling = -3000
+		elif event.relative.y < 0:
+			camera_2d.position.y += 20
+			_scrolling = -3000
+
+
+func update_buttons() -> void:
+	for c in buttons.get_children():
+		c.queue_free()
+	spawn_buttons()
+
+
+func pull_cam_start() -> void:
+	camera_2d.position.y = 0
+
+
+## 임시
+func _tempoary_function() -> void:
+	var qs = QUIZ_SCREEN.instantiate()
+	qs.generate_quiz(hanja_list)
+	get_tree().change_scene_to_node(qs)
+
+
+func _on_add_json_button_pressed() -> void:
+	status_label.text = ""
+	json_modal.visible = true
+	json_input.grab_focus()
+
+
+func _on_json_close_pressed() -> void:
+	json_modal.visible = false
+
+
+func _on_json_append_pressed() -> void:
+	var parsed := Hanja.from_json(json_input.text)
+	if parsed.is_empty():
+		status_label.text = "JSON 형식이 올바르지 않거나 추가할 한자가 없습니다."
+		return
+	hanja_list.append_array(parsed)
+	Hanja.save_list(hanja_list)
+	status_label.text = "%d개 한자 추가됨 (총 %d개)" % [parsed.size(), hanja_list.size()]
+
+
+func _on_json_replace_pressed() -> void:
+	var parsed := Hanja.from_json(json_input.text)
+	if parsed.is_empty():
+		status_label.text = "JSON 형식이 올바르지 않거나 추가할 한자가 없습니다."
+		return
+	hanja_list = parsed
+	Hanja.save_list(hanja_list)
+	status_label.text = "%d개 한자로 교체됨" % hanja_list.size()
+
+
+func _on_animated_sprite_2d_animation_looped() -> void:
+	pass # Replace with function body.

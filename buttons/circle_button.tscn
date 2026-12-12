@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dwr2yrhu3eds1"]
+
+[ext_resource type="Script" uid="uid://rt75rrjcsr74" path="res://buttons/circle_button.gd" id="1_p56rk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p56rk"]
+radius = 50.0
+
+[node name="CircleButton" type="Control" unique_id=1801292799]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 100.0
+mouse_filter = 1
+script = ExtResource("1_p56rk")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1192696143]
+position = Vector2(50, 50)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1043660088]
+shape = SubResource("CircleShape2D_p56rk")
+
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
+[connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

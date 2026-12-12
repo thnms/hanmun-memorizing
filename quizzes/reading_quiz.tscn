@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dqer8xt3rqrpj"]
+
+[ext_resource type="Script" uid="uid://vgvxuollxdnf" path="res://quizzes/reading_quiz.gd" id="1_wvs7x"]
+[ext_resource type="FontFile" uid="uid://pujab4nltaey" path="res://fonts/songmyung.ttf" id="2_j2eby"]
+
+[node name="ReadingQuiz" type="Control" unique_id=7526440]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 332.0
+offset_bottom = 720.0
+script = ExtResource("1_wvs7x")
+
+[node name="CompleteButton" type="Button" parent="." unique_id=661194083]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -141.0
+offset_top = 39.5
+offset_right = 145.0
+offset_bottom = 92.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "완료"
+
+[node name="InstructionLabel" type="Label" parent="." unique_id=2032478985]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -84.0
+offset_bottom = 92.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_j2eby")
+theme_override_font_sizes/font_size = 36
+text = "아래 한자의 뜻과 소리를 쓰시오."
+autowrap_mode = 3
+
+[node name="HanjaLabel" type="Label" parent="." unique_id=711252228]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -43.0
+offset_top = 121.0
+offset_right = 43.0
+offset_bottom = 209.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_j2eby")
+theme_override_font_sizes/font_size = 64
+text = "%s"
+horizontal_alignment = 1
+
+[node name="MeaningLineEdit" type="LineEdit" parent="." unique_id=754250782]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -141.0
+offset_top = -30.5
+offset_right = 145.0
+offset_bottom = 30.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "뜻과 소리 (예: 한 일)"
+
+[connection signal="pressed" from="CompleteButton" to="." method="_on_complete_button_pressed"]
