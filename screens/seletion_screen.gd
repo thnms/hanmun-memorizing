@@ -6,18 +6,40 @@ const CIRCLE_BUTTON = preload("uid://dwr2yrhu3eds1")
 @onready var buttons: Control = $Buttons
 @onready var camera_2d: Camera2D = $Camera2D
 @onready var json_modal: PanelContainer = $HudLayer/JsonModal
+@onready var unit_option_button: OptionButton = $HudLayer/UnitOptionButton
+@onready var unit_name_input: LineEdit = $HudLayer/JsonModal/Margin/VBox/UnitNameInput
 @onready var json_input: TextEdit = $HudLayer/JsonModal/Margin/VBox/JsonInput
 @onready var status_label: Label = $HudLayer/JsonModal/Margin/VBox/StatusLabel
 
 var spacing: float = 120.0      # 버튼 사이의 세로 간격
+var units: Array[Dictionary] = []
+var current_unit_index: int = 0
 var hanja_list: Array[Hanja] = []
 
 var _scrolling: float = -3000
 
 func _ready() -> void:
-	hanja_list = Hanja.load_list()
+	_reload_units()
 	update_buttons()
 	get_window().size_changed.connect(update_buttons)
+
+
+func _reload_units(select_name: String = "") -> void:
+	units = Hanja.load_all_units()
+	if units.is_empty():
+		units = [{"name": "기본 단원", "hanjas": Hanja.load_list()}]
+
+	unit_option_button.clear()
+	var target_idx := 0
+	for i in range(units.size()):
+		var u_name: String = units[i]["name"]
+		unit_option_button.add_item(u_name)
+		if not select_name.is_empty() and u_name == select_name:
+			target_idx = i
+
+	current_unit_index = clampi(target_idx, 0, units.size() - 1)
+	unit_option_button.select(current_unit_index)
+	hanja_list = units[current_unit_index]["hanjas"]
 
 func _process(delta: float) -> void:
 	if _scrolling == -3000:
@@ -114,8 +136,17 @@ func _tempoary_function() -> void:
 	get_tree().change_scene_to_node(qs)
 
 
+func _on_unit_selected(index: int) -> void:
+	if index < 0 or index >= units.size():
+		return
+	current_unit_index = index
+	hanja_list = units[index]["hanjas"]
+
+
 func _on_add_json_button_pressed() -> void:
 	status_label.text = ""
+	if current_unit_index >= 0 and current_unit_index < units.size():
+		unit_name_input.text = units[current_unit_index]["name"]
 	json_modal.visible = true
 	json_input.grab_focus()
 
@@ -124,14 +155,36 @@ func _on_json_close_pressed() -> void:
 	json_modal.visible = false
 
 
+func _get_target_unit_name() -> String:
+	var entered := unit_name_input.text.strip_edges()
+	if not entered.is_empty():
+		return entered
+	if current_unit_index >= 0 and current_unit_index < units.size():
+		return units[current_unit_index]["name"]
+	return "기본 단원"
+
+
+func _find_unit_index(unit_name: String) -> int:
+	for i in range(units.size()):
+		if units[i]["name"] == unit_name:
+			return i
+	return -1
+
+
 func _on_json_append_pressed() -> void:
 	var parsed := Hanja.from_json(json_input.text)
 	if parsed.is_empty():
 		status_label.text = "JSON 형식이 올바르지 않거나 추가할 한자가 없습니다."
 		return
-	hanja_list.append_array(parsed)
-	Hanja.save_list(hanja_list)
-	status_label.text = "%d개 한자 추가됨 (총 %d개)" % [parsed.size(), hanja_list.size()]
+	var target_name := _get_target_unit_name()
+	var idx := _find_unit_index(target_name)
+	var updated_list: Array[Hanja] = []
+	if idx >= 0:
+		updated_list.append_array(units[idx]["hanjas"])
+	updated_list.append_array(parsed)
+	Hanja.save_unit(target_name, updated_list)
+	_reload_units(target_name)
+	status_label.text = "'%s'에 %d개 추가됨 (총 %d개)" % [target_name, parsed.size(), hanja_list.size()]
 
 
 func _on_json_replace_pressed() -> void:
@@ -139,9 +192,10 @@ func _on_json_replace_pressed() -> void:
 	if parsed.is_empty():
 		status_label.text = "JSON 형식이 올바르지 않거나 추가할 한자가 없습니다."
 		return
-	hanja_list = parsed
-	Hanja.save_list(hanja_list)
-	status_label.text = "%d개 한자로 교체됨" % hanja_list.size()
+	var target_name := _get_target_unit_name()
+	Hanja.save_unit(target_name, parsed)
+	_reload_units(target_name)
+	status_label.text = "'%s' %d개 한자로 저장됨" % [target_name, hanja_list.size()]
 
 
 func _on_animated_sprite_2d_animation_looped() -> void:

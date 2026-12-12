@@ -2,6 +2,8 @@ class_name Hanja extends Node
 
 const USER_HANJA_PATH := "user://hanjas.json"
 const DEFAULT_HANJA_PATH := "res://data/hanjas.json"
+const DEFAULT_DATA_DIR := "res://data"
+const USER_UNITS_DIR := "user://units"
 
 @export var hanja_string: String = ""
 @export var meanings: Array[String] = []
@@ -94,6 +96,81 @@ static func load_list(path: String = USER_HANJA_PATH) -> Array[Hanja]:
 		if default_file != null:
 			return from_json(default_file.get_as_text())
 	return []
+
+
+static func load_unit_from_file(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return {}
+	var raw_text := file.get_as_text()
+	var hanjas := from_json(raw_text)
+	if hanjas.is_empty():
+		return {}
+
+	var unit_name := path.get_file().get_basename()
+	if unit_name == "hanjas":
+		unit_name = "기본 단원"
+
+	var json := JSON.new()
+	if json.parse(raw_text) == OK and json.data is Dictionary:
+		var title := str(json.data.get("title", json.data.get("name", ""))).strip_edges()
+		if not title.is_empty():
+			unit_name = title
+
+	return {"name": unit_name, "hanjas": hanjas}
+
+
+static func save_unit(unit_name: String, hanjas: Array[Hanja]) -> Error:
+	DirAccess.make_dir_recursive_absolute(USER_UNITS_DIR)
+	var clean_name := unit_name.strip_edges()
+	if clean_name.is_empty():
+		clean_name = "새 단원"
+	var safe_file := clean_name.validate_filename()
+	if safe_file.is_empty():
+		safe_file = "unit_%d" % clean_name.hash()
+	var path := USER_UNITS_DIR.path_join(safe_file + ".json")
+
+	var arr: Array[Dictionary] = []
+	for h in hanjas:
+		arr.append(h.to_dict())
+	var payload := {
+		"title": clean_name,
+		"hanjas": arr
+	}
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	file.store_string(JSON.stringify(payload, "\t"))
+	return OK
+
+
+static func load_all_units() -> Array[Dictionary]:
+	var unit_map: Dictionary = {}
+	var unit_order: Array[String] = []
+
+	for dir_path in [DEFAULT_DATA_DIR, USER_UNITS_DIR]:
+		var dir := DirAccess.open(dir_path)
+		if dir == null:
+			continue
+		var files := Array(dir.get_files())
+		files.sort()
+		for f in files:
+			if not str(f).ends_with(".json"):
+				continue
+			var unit := load_unit_from_file(dir_path.path_join(str(f)))
+			if unit.is_empty():
+				continue
+			var u_name: String = unit["name"]
+			if not unit_map.has(u_name):
+				unit_order.append(u_name)
+			unit_map[u_name] = unit["hanjas"]
+
+	var units: Array[Dictionary] = []
+	for u_name in unit_order:
+		units.append({"name": u_name, "hanjas": unit_map[u_name]})
+	return units
 
 
 func to_dict() -> Dictionary:

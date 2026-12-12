@@ -19,6 +19,12 @@ mouse_filter = 2
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1900000001]
 
+[node name="UnitOptionButton" type="OptionButton" parent="HudLayer" unique_id=1900000401]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 168.0
+offset_bottom = 48.0
+
 [node name="AddJsonButton" type="Button" parent="HudLayer" unique_id=1900000002]
 anchors_preset = 1
 anchor_left = 1.0
@@ -56,7 +62,11 @@ theme_override_constants/separation = 8
 [node name="TitleLabel" type="Label" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000006]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "JSON으로 한자 추가"
+text = "JSON으로 단원 / 한자 추가"
+
+[node name="UnitNameInput" type="LineEdit" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000402]
+layout_mode = 2
+placeholder_text = "단원 이름 (예: 2단원 자연)"
 
 [node name="JsonInput" type="TextEdit" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000007]
 layout_mode = 2
@@ -105,6 +115,7 @@ text = "코딩: 김해든, 김해찬
 디자인: 김해든, 김해찬
 AI Assisted"
 
+[connection signal="item_selected" from="HudLayer/UnitOptionButton" to="." method="_on_unit_selected"]
 [connection signal="pressed" from="HudLayer/AddJsonButton" to="." method="_on_add_json_button_pressed"]
 [connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/AppendButton" to="." method="_on_json_append_pressed"]
 [connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/ReplaceButton" to="." method="_on_json_replace_pressed"]
