@@ -30,7 +30,16 @@ func _process(delta: float) -> void:
 
 func spawn_buttons():
 	var size = get_viewport_rect().size
-	for i in range(10):
+
+	var all_button = CIRCLE_BUTTON.instantiate()
+	buttons.add_child(all_button)
+	all_button.icon_type = all_button.IconType.ALL
+	all_button.label_text = "전체"
+	all_button.button_color = Color("#8e24aa")
+	all_button.pressed.connect(_start_all_quiz)
+	all_button.position = Vector2((size.x / 2.0) - all_button.radius, 80.0)
+
+	for i in range(2):
 		var new_button = CIRCLE_BUTTON.instantiate()
 		buttons.add_child(new_button)
 		if i % 2 == 0:
@@ -44,7 +53,7 @@ func spawn_buttons():
 			new_button.button_color = Color("#1e88e5")
 			new_button.pressed.connect(_start_reading_quiz)
 
-		new_button.position = Vector2((size.x / 2.0) - new_button.radius, 80.0 + i * spacing)
+		new_button.position = Vector2((size.x / 2.0) - new_button.radius, 80.0 + (i + 1) * spacing)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -78,6 +87,12 @@ func update_buttons() -> void:
 
 func pull_cam_start() -> void:
 	camera_2d.position.y = 0
+
+
+func _start_all_quiz() -> void:
+	var qs = QUIZ_SCREEN.instantiate()
+	qs.generate_quiz(hanja_list)
+	get_tree().change_scene_to_node(qs)
 
 
 func _start_writing_quiz() -> void:

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dcco4oojvbp64"]
 
 [ext_resource type="Script" uid="uid://biosmb1aloa8v" path="res://screens/seletion_screen.gd" id="1_qfsru"]
-[ext_resource type="PackedScene" uid="uid://dwr2yrhu3eds1" path="res://buttons/circle_button.tscn" id="2_qfsru"]
 
 [node name="SeletionScreen" type="Node2D" unique_id=1482850048]
 script = ExtResource("1_qfsru")
@@ -16,6 +15,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 1152.0
 offset_bottom = 648.0
+mouse_filter = 2
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1900000001]
 

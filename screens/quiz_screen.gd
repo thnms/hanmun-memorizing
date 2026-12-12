@@ -65,7 +65,7 @@ func apply_quiz_scene(quiz: QuizInfo) -> void:
 	_size_updated()
 
 ## [member quiz_hanjas]를 이용해 퀴즈를 생성함.
-func generate_quiz(quiz_hanjas: Array[Hanja] = [], quiz_types: Array[QuizType] = [QuizType.WRITING, QuizType.READING]) -> void:
+func generate_quiz(quiz_hanjas: Array[Hanja] = [], quiz_types: Array = [QuizType.WRITING, QuizType.READING]) -> void:
 	quizes.clear()
 	for q_type in quiz_types:
 		for h in quiz_hanjas:

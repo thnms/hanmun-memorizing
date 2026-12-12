@@ -6,7 +6,8 @@ signal pressed
 enum IconType {
 	NONE,
 	WRITING,
-	READING
+	READING,
+	ALL
 }
 
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
@@ -94,6 +95,18 @@ func _draw_icon(center: Vector2) -> void:
 		var w: float = max(2.0, radius * 0.05)
 		draw_polyline(left_page + PackedVector2Array([left_page[0]]), color, w, true)
 		draw_polyline(right_page + PackedVector2Array([right_page[0]]), color, w, true)
+	elif icon_type == IconType.ALL:
+		# 별 아이콘 (전체 연습)
+		var points := PackedVector2Array()
+		var colors := PackedColorArray()
+		var outer_r := s * 1.1
+		var inner_r := s * 0.48
+		for idx in range(10):
+			var angle := -PI / 2.0 + idx * PI / 5.0
+			var r := outer_r if idx % 2 == 0 else inner_r
+			points.append(icon_center + Vector2(cos(angle), sin(angle)) * r)
+			colors.append(color)
+		draw_polygon(points, colors)
 
 
 func _update_label() -> void:
