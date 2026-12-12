@@ -1,8 +1,8 @@
 class_name Hanja extends Node
 
 const USER_HANJA_PATH := "user://hanjas.json"
-const DEFAULT_HANJA_PATH := "res://data/hanjas.json"
-const DEFAULT_DATA_DIR := "res://data"
+const DEFAULT_HANJA_PATH := "res://unit_data/hanjas.json"
+const DEFAULT_DATA_DIR := "res://unit_data"
 const USER_UNITS_DIR := "user://units"
 
 @export var hanja_string: String = ""

@@ -75,7 +75,6 @@ placeholder_text = "[{\"hanja\": \"一\", \"meanings\": [\"한 일\"]}]"
 wrap_mode = 1
 
 [node name="StatusLabel" type="Label" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000008]
-custom_maximum_size = Vector2(300, 50)
 layout_mode = 2
 autowrap_mode = 3
 

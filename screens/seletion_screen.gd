@@ -11,6 +11,8 @@ const CIRCLE_BUTTON = preload("uid://dwr2yrhu3eds1")
 @onready var json_input: TextEdit = $HudLayer/JsonModal/Margin/VBox/JsonInput
 @onready var status_label: Label = $HudLayer/JsonModal/Margin/VBox/StatusLabel
 
+const ALL_UNITS_NAME := "전체 단원"
+
 var spacing: float = 120.0      # 버튼 사이의 세로 간격
 var units: Array[Dictionary] = []
 var current_unit_index: int = 0
@@ -25,9 +27,20 @@ func _ready() -> void:
 
 
 func _reload_units(select_name: String = "") -> void:
-	units = Hanja.load_all_units()
-	if units.is_empty():
-		units = [{"name": "기본 단원", "hanjas": Hanja.load_list()}]
+	var loaded_units := Hanja.load_all_units()
+	if loaded_units.is_empty():
+		loaded_units = [{"name": "기본 단원", "hanjas": Hanja.load_list()}]
+
+	var all_hanjas: Array[Hanja] = []
+	var seen_hanjas: Dictionary = {}
+	for u in loaded_units:
+		for h in u["hanjas"]:
+			if not seen_hanjas.has(h.hanja_string):
+				seen_hanjas[h.hanja_string] = true
+				all_hanjas.append(h)
+
+	units = [{"name": ALL_UNITS_NAME, "hanjas": all_hanjas}]
+	units.append_array(loaded_units)
 
 	unit_option_button.clear()
 	var target_idx := 0
@@ -146,7 +159,8 @@ func _on_unit_selected(index: int) -> void:
 func _on_add_json_button_pressed() -> void:
 	status_label.text = ""
 	if current_unit_index >= 0 and current_unit_index < units.size():
-		unit_name_input.text = units[current_unit_index]["name"]
+		var current_name: String = units[current_unit_index]["name"]
+		unit_name_input.text = "" if current_name == ALL_UNITS_NAME else current_name
 	json_modal.visible = true
 	json_input.grab_focus()
 
@@ -157,11 +171,13 @@ func _on_json_close_pressed() -> void:
 
 func _get_target_unit_name() -> String:
 	var entered := unit_name_input.text.strip_edges()
-	if not entered.is_empty():
+	if not entered.is_empty() and entered != ALL_UNITS_NAME:
 		return entered
 	if current_unit_index >= 0 and current_unit_index < units.size():
-		return units[current_unit_index]["name"]
-	return "기본 단원"
+		var current_name: String = units[current_unit_index]["name"]
+		if current_name != ALL_UNITS_NAME:
+			return current_name
+	return "새 단원"
 
 
 func _find_unit_index(unit_name: String) -> int:
