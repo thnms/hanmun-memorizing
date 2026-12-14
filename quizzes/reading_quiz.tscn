@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://vgvxuollxdnf" path="res://quizzes/reading_quiz.gd" id="1_wvs7x"]
 [ext_resource type="FontFile" uid="uid://pujab4nltaey" path="res://fonts/songmyung.ttf" id="2_j2eby"]
+[ext_resource type="FontFile" uid="uid://7o6mw7rywajc" path="res://fonts/notoserif.ttf" id="3_nsr6u"]
 
 [node name="ReadingQuiz" type="Control" unique_id=7526440]
 layout_mode = 3
@@ -32,12 +33,12 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_left = 20.0
 offset_top = 20.0
-offset_right = -84.0
+offset_right = -20.0
 offset_bottom = 92.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_j2eby")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 32
 text = "아래 한자의 뜻과 소리를 쓰시오."
 autowrap_mode = 3
 
@@ -52,7 +53,7 @@ offset_right = 43.0
 offset_bottom = 209.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_j2eby")
+theme_override_fonts/font = ExtResource("3_nsr6u")
 theme_override_font_sizes/font_size = 64
 text = "%s"
 horizontal_alignment = 1

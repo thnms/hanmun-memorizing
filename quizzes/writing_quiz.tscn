@@ -6,7 +6,12 @@
 [ext_resource type="FontFile" uid="uid://pujab4nltaey" path="res://fonts/songmyung.ttf" id="4_1ohbj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o2wfp"]
-bg_color = Color(0.5890956, 0.58909565, 0.5890954, 1)
+bg_color = Color(0.95, 0.955, 0.965, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.86, 0.9, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -32,8 +37,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DrawablePanel" parent="DrawingArea" unique_id=63724657 instance=ExtResource("2_o2wfp")]
-modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
-self_modulate = Color(1.2061527, 1.2061527, 1.2061527, 1)
 texture_filter = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_o2wfp")
@@ -80,12 +83,12 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_left = 20.0
 offset_top = 20.0
-offset_right = -84.0
+offset_right = -14.0
 offset_bottom = 92.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_1ohbj")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 32
 text = "%s을(를) 아래에 쓰시오."
 autowrap_mode = 3
 
