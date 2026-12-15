@@ -11,9 +11,10 @@ config_version=5
 [application]
 
 config/name="hanmun_memorizing"
+config/version="1.1.0"
 run/main_scene="uid://dcco4oojvbp64"
 config/features=PackedStringArray("4.8", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://bdv4bwr5rgtbd"
 run/size/viewport_height=720
 run/size/viewport_width=332
 
