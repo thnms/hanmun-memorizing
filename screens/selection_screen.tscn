@@ -25,79 +25,16 @@ anchor_right = 1.0
 offset_left = 12.0
 offset_top = 12.0
 offset_right = -12.0
-offset_bottom = 50.0
+offset_bottom = 56.0
 grow_horizontal = 2
 theme_override_constants/separation = 10
 
-[node name="UnitOptionButton" type="OptionButton" parent="HudLayer/TopBar" unique_id=1900000401]
+[node name="UnitSelectButton" type="Button" parent="HudLayer/TopBar" unique_id=1900000401]
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="AddJsonButton" type="Button" parent="HudLayer/TopBar" unique_id=1900000002]
-custom_minimum_size = Vector2(128, 0)
-layout_mode = 2
-text = "JSON 한자 추가"
-
-[node name="JsonModal" type="PanelContainer" parent="HudLayer" unique_id=1900000003]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = 60.0
-offset_right = -16.0
-offset_bottom = -60.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Margin" type="MarginContainer" parent="HudLayer/JsonModal" unique_id=1900000004]
-layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
-
-[node name="VBox" type="VBoxContainer" parent="HudLayer/JsonModal/Margin" unique_id=1900000005]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="TitleLabel" type="Label" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000006]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "JSON으로 단원 / 한자 추가"
-
-[node name="UnitNameInput" type="LineEdit" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000402]
-layout_mode = 2
-placeholder_text = "단원 이름 (예: 2단원 자연)"
-
-[node name="JsonInput" type="TextEdit" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000007]
-layout_mode = 2
-size_flags_vertical = 3
-placeholder_text = "[{\"hanja\": \"一\", \"meanings\": [\"한 일\"]}]"
-wrap_mode = 1
-
-[node name="StatusLabel" type="Label" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000008]
-layout_mode = 2
-autowrap_mode = 3
-
-[node name="ButtonRow" type="HBoxContainer" parent="HudLayer/JsonModal/Margin/VBox" unique_id=1900000009]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="AppendButton" type="Button" parent="HudLayer/JsonModal/Margin/VBox/ButtonRow" unique_id=1900000010]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "추가"
-
-[node name="ReplaceButton" type="Button" parent="HudLayer/JsonModal/Margin/VBox/ButtonRow" unique_id=1900000011]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "덮어쓰기"
-
-[node name="CloseButton" type="Button" parent="HudLayer/JsonModal/Margin/VBox/ButtonRow" unique_id=1900000012]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "닫기"
+theme_override_font_sizes/font_size = 16
+text = "전체 단원  ›"
 
 [node name="Label" type="Label" parent="." unique_id=1137979469]
 offset_left = 85.0
@@ -111,8 +48,4 @@ text = "코딩: 김해든, 김해찬
 AI Assisted"
 horizontal_alignment = 1
 
-[connection signal="item_selected" from="HudLayer/TopBar/UnitOptionButton" to="." method="_on_unit_selected"]
-[connection signal="pressed" from="HudLayer/TopBar/AddJsonButton" to="." method="_on_add_json_button_pressed"]
-[connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/AppendButton" to="." method="_on_json_append_pressed"]
-[connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/ReplaceButton" to="." method="_on_json_replace_pressed"]
-[connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/CloseButton" to="." method="_on_json_close_pressed"]
+[connection signal="pressed" from="HudLayer/TopBar/UnitSelectButton" to="." method="_on_unit_select_button_pressed"]

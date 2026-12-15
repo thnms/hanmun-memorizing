@@ -4,6 +4,9 @@ const USER_HANJA_PATH := "user://hanjas.json"
 const DEFAULT_HANJA_PATH := "res://unit_data/hanjas.json"
 const DEFAULT_DATA_DIR := "res://unit_data"
 const USER_UNITS_DIR := "user://units"
+const ALL_UNITS_NAME := "전체 단원"
+
+static var selected_unit_name: String = ALL_UNITS_NAME
 
 @export var hanja_string: String = ""
 @export var meanings: Array[String] = []
@@ -171,6 +174,24 @@ static func load_all_units() -> Array[Dictionary]:
 	for u_name in unit_order:
 		units.append({"name": u_name, "hanjas": unit_map[u_name]})
 	return units
+
+
+static func load_units_with_all() -> Array[Dictionary]:
+	var loaded_units := load_all_units()
+	if loaded_units.is_empty():
+		loaded_units = [{"name": "기본 단원", "hanjas": load_list()}]
+
+	var all_hanjas: Array[Hanja] = []
+	var seen_hanjas: Dictionary = {}
+	for u in loaded_units:
+		for h in u["hanjas"]:
+			if not seen_hanjas.has(h.hanja_string):
+				seen_hanjas[h.hanja_string] = true
+				all_hanjas.append(h)
+
+	var result: Array[Dictionary] = [{"name": ALL_UNITS_NAME, "hanjas": all_hanjas}]
+	result.append_array(loaded_units)
+	return result
 
 
 func to_dict() -> Dictionary:
