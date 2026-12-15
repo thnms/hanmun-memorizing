@@ -7,6 +7,10 @@ const QUIZ_COMPLETE_SCREEN = preload("uid://dwv802te2x4sn")
 const READING_QUIZ = preload("uid://dqer8xt3rqrpj")
 
 @onready var complete_popup: Control = $CompletePopup
+@onready var progress_bar: ProgressBar = $HUDLayer/TopProgress/ProgressBar
+@onready var progress_label: Label = $HUDLayer/TopProgress/ProgressLabel
+
+const TOP_HUD_HEIGHT := 36.0
 
 ## 퀴즈의 목록. QuizInfo의 배열입니다.
 var quizes: Array[QuizInfo]
@@ -28,6 +32,8 @@ func _ready() -> void:
 		assert(false, "퀴즈 화면에는 퀴즈가 적어도 1개 이상 있어야 합니다.")
 		return
 
+	progress_bar.max_value = quizes.size()
+	progress_bar.value = 1
 	apply_quiz_scene(quizes[0])
 	get_viewport().size_changed.connect(_size_updated)
 	_size_updated()
@@ -36,10 +42,19 @@ func _ready() -> void:
 func _size_updated() -> void:
 	var size := get_viewport_rect().size
 	if _current_quiz_scene:
+		if 'position' in _current_quiz_scene:
+			_current_quiz_scene.position = Vector2(0, TOP_HUD_HEIGHT)
 		if 'size' in _current_quiz_scene:
-			_current_quiz_scene.size = size
+			_current_quiz_scene.size = Vector2(size.x, maxf(0.0, size.y - TOP_HUD_HEIGHT))
 	complete_popup.size.x = size.x
 	complete_popup.position.y = size.y
+
+
+func _update_progress() -> void:
+	var current_num := _current_idx + 1
+	progress_label.text = "%d / %d" % [current_num, quizes.size()]
+	var tween := create_tween()
+	tween.tween_property(progress_bar, "value", float(current_num), 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 ## [QuizInfo]에 따라 화면에 적용함.
@@ -62,6 +77,7 @@ func apply_quiz_scene(quiz: QuizInfo) -> void:
 		complete_popup.rise()
 	)
 	_current_quiz_scene = quiz_instance
+	_update_progress()
 	_size_updated()
 
 ## [member quiz_hanjas]를 이용해 퀴즈를 생성함.

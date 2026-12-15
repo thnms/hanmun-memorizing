@@ -4,6 +4,20 @@
 [ext_resource type="PackedScene" uid="uid://c1spiqa1vksoa" path="res://misc/complete_popup.tscn" id="2_w1kwe"]
 [ext_resource type="Texture2D" uid="uid://c5sibfwv6vd3l" path="res://icons/left.png" id="3_x82q0"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_bg"]
+bg_color = Color(0.898, 0.906, 0.922, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_fill"]
+bg_color = Color(0.133, 0.773, 0.369, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
 [node name="QuizScreen" type="Node2D" unique_id=264830470]
 script = ExtResource("1_x6hc6")
 
@@ -12,6 +26,34 @@ offset_top = 720.0
 offset_bottom = 945.0
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1219903287]
+
+[node name="TopProgress" type="HBoxContainer" parent="HUDLayer" unique_id=1900000501]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = -74.0
+offset_bottom = 36.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="ProgressBar" type="ProgressBar" parent="HUDLayer/TopProgress" unique_id=1900000502]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_progress_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_progress_fill")
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="ProgressLabel" type="Label" parent="HUDLayer/TopProgress" unique_id=1900000503]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.38, 0.44, 1)
+theme_override_font_sizes/font_size = 14
+text = "1 / 1"
+vertical_alignment = 1
 
 [node name="ExitButton" type="TextureButton" parent="HUDLayer" unique_id=1057737573]
 texture_filter = 1
