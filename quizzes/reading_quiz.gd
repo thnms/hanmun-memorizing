@@ -4,8 +4,8 @@ const AccuracyLevel = Enums.AccuracyLevel
 
 signal completed
 
-@onready var hanja_label: Label = $HanjaLabel
-@onready var meaning_line_edit: LineEdit = $MeaningLineEdit
+@onready var hanja_label: Label = $Margin/MainVBox/HanjaLabel
+@onready var meaning_line_edit: LineEdit = $Margin/MainVBox/MeaningLineEdit
 
 @export var quiz_hanja: Hanja = Hanja.new("一", ["한 일"]):
 	set(new_v):

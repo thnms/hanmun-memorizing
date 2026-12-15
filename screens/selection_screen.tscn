@@ -13,27 +13,29 @@ position_smoothing_enabled = true
 [node name="Buttons" type="Control" parent="." unique_id=706000057]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_right = 332.0
+offset_bottom = 720.0
 mouse_filter = 2
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1900000001]
 
-[node name="UnitOptionButton" type="OptionButton" parent="HudLayer" unique_id=1900000401]
+[node name="TopBar" type="HBoxContainer" parent="HudLayer" unique_id=1900000013]
+anchors_preset = 10
+anchor_right = 1.0
 offset_left = 12.0
 offset_top = 12.0
-offset_right = 168.0
-offset_bottom = 48.0
-
-[node name="AddJsonButton" type="Button" parent="HudLayer" unique_id=1900000002]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -152.0
-offset_top = 12.0
 offset_right = -12.0
-offset_bottom = 48.0
-grow_horizontal = 0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="UnitOptionButton" type="OptionButton" parent="HudLayer/TopBar" unique_id=1900000401]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AddJsonButton" type="Button" parent="HudLayer/TopBar" unique_id=1900000002]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
 text = "JSON 한자 추가"
 
 [node name="JsonModal" type="PanelContainer" parent="HudLayer" unique_id=1900000003]
@@ -98,24 +100,19 @@ size_flags_horizontal = 3
 text = "닫기"
 
 [node name="Label" type="Label" parent="." unique_id=1137979469]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = 88.0
+offset_left = 85.0
 offset_top = 1571.0
-offset_right = 250.0
+offset_right = 247.0
 offset_bottom = 1646.0
-grow_horizontal = 2
-grow_vertical = 0
 theme_override_colors/font_color = Color(0.66656864, 0.6665687, 0.66656864, 1)
+theme_override_font_sizes/font_size = 14
 text = "코딩: 김해든, 김해찬
 디자인: 김해든, 김해찬
 AI Assisted"
+horizontal_alignment = 1
 
-[connection signal="item_selected" from="HudLayer/UnitOptionButton" to="." method="_on_unit_selected"]
-[connection signal="pressed" from="HudLayer/AddJsonButton" to="." method="_on_add_json_button_pressed"]
+[connection signal="item_selected" from="HudLayer/TopBar/UnitOptionButton" to="." method="_on_unit_selected"]
+[connection signal="pressed" from="HudLayer/TopBar/AddJsonButton" to="." method="_on_add_json_button_pressed"]
 [connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/AppendButton" to="." method="_on_json_append_pressed"]
 [connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/ReplaceButton" to="." method="_on_json_replace_pressed"]
 [connection signal="pressed" from="HudLayer/JsonModal/Margin/VBox/ButtonRow/CloseButton" to="." method="_on_json_close_pressed"]

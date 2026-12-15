@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://7o6mw7rywajc" path="res://fonts/notoserif.ttf" id="2_flqss"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6arwm"]
+bg_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 
@@ -36,7 +37,7 @@ grow_horizontal = 2
 theme_override_fonts/normal_font = ExtResource("2_flqss")
 theme_override_font_sizes/normal_font_size = 22
 bbcode_enabled = true
-text = "[img=32x32]res://icons/good.png[/img]  정답일까 아닐까"
+text = "[img=32x32]res://icons/what.png[/img]  답이 도난당했다고 하네요"
 scroll_active = false
 
 [node name="NextButton" type="Button" parent="CompleteBackground" unique_id=196705255]

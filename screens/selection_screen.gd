@@ -6,14 +6,15 @@ const CIRCLE_BUTTON = preload("uid://dwr2yrhu3eds1")
 @onready var buttons: Control = $Buttons
 @onready var camera_2d: Camera2D = $Camera2D
 @onready var json_modal: PanelContainer = $HudLayer/JsonModal
-@onready var unit_option_button: OptionButton = $HudLayer/UnitOptionButton
+@onready var unit_option_button: OptionButton = $HudLayer/TopBar/UnitOptionButton
+@onready var credits_label: Label = $Label
 @onready var unit_name_input: LineEdit = $HudLayer/JsonModal/Margin/VBox/UnitNameInput
 @onready var json_input: TextEdit = $HudLayer/JsonModal/Margin/VBox/JsonInput
 @onready var status_label: Label = $HudLayer/JsonModal/Margin/VBox/StatusLabel
 
 const ALL_UNITS_NAME := "전체 단원"
 
-var spacing: float = 120.0      # 버튼 사이의 세로 간격
+var spacing: float = 136.0      # 버튼 사이의 세로 간격
 var units: Array[Dictionary] = []
 var current_unit_index: int = 0
 var hanja_list: Array[Hanja] = []
@@ -65,6 +66,7 @@ func _process(delta: float) -> void:
 
 func spawn_buttons():
 	var size = get_viewport_rect().size
+	var start_y := maxf(96.0, (size.y - (2.0 * spacing + 100.0)) * 0.45)
 
 	var all_button = CIRCLE_BUTTON.instantiate()
 	buttons.add_child(all_button)
@@ -72,7 +74,7 @@ func spawn_buttons():
 	all_button.label_text = "전체"
 	all_button.button_color = Color("#8e24aa")
 	all_button.pressed.connect(_start_all_quiz)
-	all_button.position = Vector2((size.x / 2.0) - all_button.radius, 80.0)
+	all_button.position = Vector2((size.x / 2.0) - all_button.radius, start_y)
 
 	for i in range(2):
 		var new_button = CIRCLE_BUTTON.instantiate()
@@ -88,7 +90,7 @@ func spawn_buttons():
 			new_button.button_color = Color("#1e88e5")
 			new_button.pressed.connect(_start_reading_quiz)
 
-		new_button.position = Vector2((size.x / 2.0) - new_button.radius, 80.0 + (i + 1) * spacing)
+		new_button.position = Vector2((size.x / 2.0) - new_button.radius, start_y + (i + 1) * spacing)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -118,6 +120,8 @@ func update_buttons() -> void:
 	for c in buttons.get_children():
 		c.queue_free()
 	spawn_buttons()
+	if credits_label:
+		credits_label.position.x = (get_viewport_rect().size.x - credits_label.size.x) * 0.5
 
 
 func pull_cam_start() -> void:

@@ -4,8 +4,8 @@ const AccuracyLevel = Enums.AccuracyLevel
 
 signal completed
 
-@onready var instruction_label: Label = $InstructionLabel
-@onready var drawable_panel: Panel = $DrawingArea/DrawablePanel
+@onready var instruction_label: Label = $Margin/MainVBox/InstructionMargin/InstructionLabel
+@onready var drawable_panel: Panel = $Margin/MainVBox/DrawingArea/DrawablePanel
 
 @export var quiz_hanja: Hanja = Hanja.new("一", ["한 일"]):
 	set(new_v):

@@ -104,4 +104,4 @@ func _on_complete_popup_next_pressed() -> void:
 
 
 func _on_exit_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://screens/seletion_screen.tscn")
+	get_tree().change_scene_to_file("uid://dcco4oojvbp64")
