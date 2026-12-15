@@ -7,6 +7,7 @@ const USER_UNITS_DIR := "user://units"
 const ALL_UNITS_NAME := "전체 단원"
 
 static var selected_unit_name: String = ALL_UNITS_NAME
+static var editing_unit_name: String = ""
 
 @export var hanja_string: String = ""
 @export var meanings: Array[String] = []
@@ -125,15 +126,23 @@ static func load_unit_from_file(path: String) -> Dictionary:
 	return {"name": unit_name, "hanjas": hanjas}
 
 
-static func save_unit(unit_name: String, hanjas: Array[Hanja]) -> Error:
-	DirAccess.make_dir_recursive_absolute(USER_UNITS_DIR)
+static func _sanitize_unit_name(unit_name: String) -> String:
 	var clean_name := unit_name.strip_edges()
-	if clean_name.is_empty():
-		clean_name = "새 단원"
+	return "새 단원" if clean_name.is_empty() else clean_name
+
+
+static func get_user_unit_path(unit_name: String) -> String:
+	var clean_name := _sanitize_unit_name(unit_name)
 	var safe_file := clean_name.validate_filename()
 	if safe_file.is_empty():
 		safe_file = "unit_%d" % clean_name.hash()
-	var path := USER_UNITS_DIR.path_join(safe_file + ".json")
+	return USER_UNITS_DIR.path_join(safe_file + ".json")
+
+
+static func save_unit(unit_name: String, hanjas: Array[Hanja]) -> Error:
+	DirAccess.make_dir_recursive_absolute(USER_UNITS_DIR)
+	var clean_name := _sanitize_unit_name(unit_name)
+	var path := get_user_unit_path(clean_name)
 
 	var arr: Array[Dictionary] = []
 	for h in hanjas:
@@ -147,6 +156,53 @@ static func save_unit(unit_name: String, hanjas: Array[Hanja]) -> Error:
 		return FileAccess.get_open_error()
 	file.store_string(JSON.stringify(payload, "\t"))
 	return OK
+
+
+static func delete_unit(unit_name: String) -> void:
+	var dir := DirAccess.open(USER_UNITS_DIR)
+	if dir == null:
+		return
+	var direct_path := get_user_unit_path(unit_name)
+	if FileAccess.file_exists(direct_path):
+		DirAccess.remove_absolute(direct_path)
+	for f in dir.get_files():
+		var f_str := str(f)
+		if not f_str.ends_with(".json"):
+			continue
+		var full_path := USER_UNITS_DIR.path_join(f_str)
+		var unit := load_unit_from_file(full_path)
+		if not unit.is_empty() and unit["name"] == unit_name:
+			DirAccess.remove_absolute(full_path)
+
+
+static func has_user_unit(unit_name: String) -> bool:
+	if FileAccess.file_exists(get_user_unit_path(unit_name)):
+		return true
+	var dir := DirAccess.open(USER_UNITS_DIR)
+	if dir == null:
+		return false
+	for f in dir.get_files():
+		var f_str := str(f)
+		if not f_str.ends_with(".json"):
+			continue
+		var unit := load_unit_from_file(USER_UNITS_DIR.path_join(f_str))
+		if not unit.is_empty() and unit["name"] == unit_name:
+			return true
+	return false
+
+
+static func has_builtin_unit(unit_name: String) -> bool:
+	var dir := DirAccess.open(DEFAULT_DATA_DIR)
+	if dir == null:
+		return false
+	for f in dir.get_files():
+		var f_str := str(f)
+		if not f_str.ends_with(".json"):
+			continue
+		var unit := load_unit_from_file(DEFAULT_DATA_DIR.path_join(f_str))
+		if not unit.is_empty() and unit["name"] == unit_name:
+			return true
+	return false
 
 
 static func load_all_units() -> Array[Dictionary]:

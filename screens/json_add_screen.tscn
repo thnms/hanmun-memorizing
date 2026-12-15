@@ -69,16 +69,17 @@ custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="AppendButton" type="Button" parent="Margin/VBox/ButtonRow"]
+[node name="DeleteButton" type="Button" parent="Margin/VBox/ButtonRow"]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
-text = "추가"
+text = "삭제"
 
-[node name="ReplaceButton" type="Button" parent="Margin/VBox/ButtonRow"]
+[node name="SaveButton" type="Button" parent="Margin/VBox/ButtonRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "덮어쓰기"
+text = "저장"
 
 [connection signal="pressed" from="Margin/VBox/TopBar/BackButton" to="." method="_on_back_button_pressed"]
-[connection signal="pressed" from="Margin/VBox/ButtonRow/AppendButton" to="." method="_on_append_button_pressed"]
-[connection signal="pressed" from="Margin/VBox/ButtonRow/ReplaceButton" to="." method="_on_replace_button_pressed"]
+[connection signal="pressed" from="Margin/VBox/ButtonRow/DeleteButton" to="." method="_on_delete_button_pressed"]
+[connection signal="pressed" from="Margin/VBox/ButtonRow/SaveButton" to="." method="_on_save_button_pressed"]
