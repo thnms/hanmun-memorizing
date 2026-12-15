@@ -1,3 +1,4 @@
+@tool
 extends Control
 
 signal next_pressed
@@ -9,6 +10,7 @@ signal next_pressed
 const AccuracyLevel = Enums.AccuracyLevel
 
 @export var correct_answer: String = ""
+
 @export var accuracy: AccuracyLevel = AccuracyLevel.NONE:
 	set(new_a):
 		accuracy = new_a

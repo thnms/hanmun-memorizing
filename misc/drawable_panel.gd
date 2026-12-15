@@ -47,19 +47,20 @@ func _input(event: InputEvent) -> void:
 
 
 func _draw():
-	if drawn_wheaks:
-		for wheak in drawn_wheaks:
-			if not wheak:
-				continue
-			var recent: Vector2 = wheak[0]
-			for pos in wheak:
-				draw_line(recent, pos, Color.BLACK, pen_size, true)
-				recent = pos
-	if _wheak_tmp:
-		var recent: Vector2 = _wheak_tmp[0]
-		for pos in _wheak_tmp:
-			draw_line(recent, pos, Color.BLACK, pen_size, true)
-			recent = pos
+	for wheak in drawn_wheaks:
+		_draw_stroke(wheak)
+	_draw_stroke(_wheak_tmp)
+
+
+func _draw_stroke(wheak: PackedVector2Array) -> void:
+	if wheak.is_empty():
+		return
+	var cap_radius := pen_size * 0.5
+	draw_circle(wheak[0], cap_radius, Color.BLACK, true, -1.0, true)
+	if wheak.size() == 1:
+		return
+	draw_polyline(wheak, Color.BLACK, pen_size, true)
+	draw_circle(wheak[wheak.size() - 1], cap_radius, Color.BLACK, true, -1.0, true)
 
 
 func clear() -> void:

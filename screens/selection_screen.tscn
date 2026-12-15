@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dcco4oojvbp64"]
 
-[ext_resource type="Script" uid="uid://biosmb1aloa8v" path="res://screens/seletion_screen.gd" id="1_qfsru"]
+[ext_resource type="Script" uid="uid://biosmb1aloa8v" path="res://screens/selection_screen.gd" id="1_h135t"]
 
 [node name="SeletionScreen" type="Node2D" unique_id=1482850048]
-script = ExtResource("1_qfsru")
+script = ExtResource("1_h135t")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1063742269]
 anchor_mode = 0

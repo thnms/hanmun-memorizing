@@ -2,12 +2,21 @@
 
 [ext_resource type="Script" uid="uid://bc6eer6nckwd3" path="res://misc/drawable_panel.gd" id="1_403sf"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpxbr"]
+bg_color = Color(0.9490196, 0.95686275, 0.9647059, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
 [node name="DrawablePanel" type="Panel" unique_id=63724657]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gpxbr")
 script = ExtResource("1_403sf")
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
