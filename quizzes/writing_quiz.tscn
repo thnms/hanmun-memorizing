@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://y53814iqqj5g" path="res://quizzes/writing_quiz.gd" id="1_jyvtq"]
 [ext_resource type="PackedScene" uid="uid://dcemdv1x21ff4" path="res://misc/drawable_panel.tscn" id="2_o2wfp"]
-[ext_resource type="Texture2D" uid="uid://difo8hapbi8gq" path="res://icons/+.png" id="3_g6ebo"]
+[ext_resource type="Texture2D" uid="uid://difo8hapbi8gq" path="res://icons/cross.png" id="3_g6ebo"]
 [ext_resource type="FontFile" uid="uid://pujab4nltaey" path="res://fonts/songmyung.ttf" id="4_1ohbj"]
 
 [node name="WritingQuiz" type="Control" unique_id=7526440]

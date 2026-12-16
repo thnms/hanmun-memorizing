@@ -44,5 +44,5 @@ func _on_complete_button_pressed() -> void:
 	if _completed:
 		return
 	_completed = true
-	await check_accuracy()
+	check_accuracy()
 	completed.emit()

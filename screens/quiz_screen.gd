@@ -5,6 +5,7 @@ extends Node2D
 const WRITING_QUIZ = preload("uid://cg1bslrobgajf")
 const QUIZ_COMPLETE_SCREEN = preload("uid://dwv802te2x4sn")
 const READING_QUIZ = preload("uid://dqer8xt3rqrpj")
+@onready var SELECTION_SCREEN = load("uid://dcco4oojvbp64") # 순환 참조
 
 @onready var complete_popup: Control = $CompletePopup
 @onready var progress_bar: ProgressBar = $HUDLayer/TopProgress/ProgressBar
@@ -14,6 +15,10 @@ const TOP_HUD_HEIGHT := 36.0
 
 ## 퀴즈의 목록. QuizInfo의 배열입니다.
 var quizes: Array[QuizInfo]
+## 퀴즈 결과의 배열.
+var quiz_history: Array[QuizResult]
+## 퀴즈 시작으로부터 경과한 시간을 초 단위로 나타낸 숫자
+var elasped: float
 
 enum QuizType {
 	WRITING,
@@ -24,7 +29,10 @@ class QuizInfo:
 	var quiz_type: QuizType = QuizType.WRITING
 	var hanja: Hanja = Hanja.new()
 
-var _current_idx: int = 0
+class QuizResult:
+	var accuracy: Enums.AccuracyLevel
+
+var _current_idx: int = -1
 var _current_quiz_scene = null
 
 func _ready() -> void:
@@ -37,6 +45,12 @@ func _ready() -> void:
 	apply_quiz_scene(quizes[0])
 	get_viewport().size_changed.connect(_size_updated)
 	_size_updated()
+	_current_idx = 0
+
+
+func _process(delta: float) -> void:
+	if  _current_idx >= 0:
+		elasped += delta
 
 
 func _size_updated() -> void:
@@ -71,6 +85,10 @@ func apply_quiz_scene(quiz: QuizInfo) -> void:
 	add_child(quiz_instance)
 	quiz_instance.quiz_hanja = quiz.hanja
 	quiz_instance.completed.connect(func():
+		var result := QuizResult.new()
+		result.accuracy = quiz_instance.accuracy
+		quiz_history.append(result)
+
 		complete_popup.move_to_front()
 		complete_popup.correct_answer = "%s (%s)" % [quiz.hanja.hanja_string, ", ".join(quiz.hanja.meanings)]
 		complete_popup.accuracy = quiz_instance.accuracy
@@ -80,9 +98,12 @@ func apply_quiz_scene(quiz: QuizInfo) -> void:
 	_update_progress()
 	_size_updated()
 
+
 ## [member quiz_hanjas]를 이용해 퀴즈를 생성함.
 func generate_quiz(quiz_hanjas: Array[Hanja] = [], quiz_types: Array = [QuizType.WRITING, QuizType.READING]) -> void:
 	quizes.clear()
+	quiz_history.clear()
+
 	for q_type in quiz_types:
 		for h in quiz_hanjas:
 			var qi = QuizInfo.new()
@@ -111,7 +132,25 @@ func next_quiz() -> void:
 
 ## 퀴즈를 완료함. 퀴즈 완료 화면으로 전환함.
 func complete_quiz() -> void:
-	get_tree().change_scene_to_packed(QUIZ_COMPLETE_SCREEN)
+	_current_idx = -1
+	var complete_screen = QUIZ_COMPLETE_SCREEN.instantiate()
+	complete_screen.score = get_score()
+	complete_screen.elasped_time = elasped
+	get_tree().change_scene_to_node(complete_screen)
+
+
+## 100점 만점의 점수를 반환합니다.
+func get_score() -> float:
+	var score_per_quiz := 100.0 / len(quizes)
+	var score := 0.0
+	for res in quiz_history:
+		match res.accuracy:
+			Enums.AccuracyLevel.CORRECT:
+				score += score_per_quiz
+			Enums.AccuracyLevel.HALF:
+				score += score_per_quiz / 2
+			# WRONG과 NONE은 점수 없음
+	return score
 
 
 func _on_complete_popup_next_pressed() -> void:
@@ -120,4 +159,4 @@ func _on_complete_popup_next_pressed() -> void:
 
 
 func _on_exit_button_pressed() -> void:
-	get_tree().change_scene_to_file("uid://dcco4oojvbp64")
+	get_tree().change_scene_to_packed(SELECTION_SCREEN)

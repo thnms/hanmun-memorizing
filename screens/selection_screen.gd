@@ -123,13 +123,6 @@ func _start_reading_quiz() -> void:
 	get_tree().change_scene_to_node(qs)
 
 
-## 임시
-func _tempoary_function() -> void:
-	var qs = QUIZ_SCREEN.instantiate()
-	qs.generate_quiz(hanja_list)
-	get_tree().change_scene_to_node(qs)
-
-
 func _on_unit_select_button_pressed() -> void:
 	get_tree().change_scene_to_file(UNIT_SELECTION_SCREEN_PATH)
 
